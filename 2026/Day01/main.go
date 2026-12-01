@@ -133,7 +133,6 @@ func part2() int {
 var file = inputFile
 
 func main() {
-	fmt.Println("Part 1:")
 	r1 := part1()
 	fmt.Println(r1)
 	fmt.Println("Part 2:")
