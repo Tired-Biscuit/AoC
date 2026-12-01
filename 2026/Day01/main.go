@@ -13,10 +13,6 @@ var sampleFile string
 //go:embed input.txt
 var inputFile string
 
-var input = strings.TrimSuffix(inputFile, "\n")
-
-var lines = strings.Split(input, "\n")
-
 func toi(s string) int {
 	i, err := strconv.Atoi(s)
 	if err != nil {
@@ -26,61 +22,19 @@ func toi(s string) int {
 	}
 }
 
-func abs(i int) int {
-	if i > 0 {
-		return i
-	} else {
-		return -i
-	}
-}
-
-type Vect struct{ X, Y int }
-type Pos Vect
-
-func (p Pos) add(v Vect) Pos {
-	p.X += v.X
-	p.Y += v.Y
-	return p
-}
-
-var N = Vect{0, -1}
-var E = Vect{1, 0}
-var S = Vect{0, 1}
-var W = Vect{-1, 0}
-
-var CARDINALS = []Vect{N, E, S, W}
-
-func getVectorFromInstruction(instruction rune) Vect {
-	var vector Vect
-	switch instruction {
-	case '^':
-		vector = N
-	case '>':
-		vector = E
-	case 'v':
-		vector = S
-	case '<':
-		vector = W
-	}
-	return vector
-}
-
-func (pos Pos) move(vector Vect, links map[Pos]Pos, walls map[Pos]struct{}) {
-}
-
 func part1() int {
 	input := strings.TrimSuffix(file, "\n")
 
 	lines := strings.Split(input, "\n")
 
-	counter := make(map[int]int)
+	counter := make(map[string]int)
 
 	for _, line := range lines {
 		strings.TrimSuffix(line, "\n")
-		counter[toi(line)]++
+		counter[line]++
 	}
 
-	r1, r2, r3 := 0, 0, 0
+	r1, r2, r3 := "", "", ""
 	v1, v2, v3 := 0, 0, 0
 	for key, value := range counter {
 		if v1 <= value {
@@ -95,7 +49,7 @@ func part1() int {
 		}
 	}
 
-	return r1 * r2 * r3
+	return toi(r1) * toi(r2) * toi(r3)
 }
 
 func part2() int {
@@ -103,16 +57,14 @@ func part2() int {
 
 	lines := strings.Split(input, "\n")
 
-	counter := make(map[int]int)
+	counter := make(map[string]int)
 
 	for _, line := range lines {
 		strings.TrimSuffix(line, "\n")
-		counter[toi(line)]++
+		counter[line]++
 	}
 
-	// vals := slices.Collect(maps.Values(counter))
-
-	r1, r2, r3 := 0, 0, 0
+	r1, r2, r3 := "", "", ""
 	v1, v2, v3 := 999999999999999999, 999999999999999999, 999999999999999999
 	for key, value := range counter {
 		if v1 >= value {
@@ -127,15 +79,12 @@ func part2() int {
 		}
 	}
 
-	return r1 * r2 * r3
+	return toi(r1) * toi(r2) * toi(r3)
 }
 
 var file = inputFile
 
 func main() {
-	r1 := part1()
-	fmt.Println(r1)
-	fmt.Println("Part 2:")
-	r2 := part2()
-	fmt.Println(r2)
+	fmt.Printf("Part 1: %d\n", part1())
+	fmt.Printf("Part 2: %d\n", part2())
 }
