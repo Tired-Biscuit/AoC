@@ -13,3 +13,9 @@ func BenchmarkPart2(b *testing.B) {
 		test2()
 	}
 }
+
+func BenchmarkPart2Fast(b *testing.B) {
+	for range b.N {
+		test2fast()
+	}
+}

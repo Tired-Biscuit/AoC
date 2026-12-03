@@ -128,12 +128,53 @@ func part2(data string) int {
 	return result
 }
 
+func part2fast(data string) int {
+	input := strings.TrimSuffix(data, "\n")
+	lines := strings.Split(input, "\n")
+
+	result := 0
+
+	// terrain := make(map[Pos]int)
+
+	size := Vect{len(lines[0]), len(lines)}
+
+	// validX := make(map[int][]int)
+
+	for posY, line := range lines {
+		for posX, tree := range line {
+			if tree == '#' {
+
+				for row := posY; row < size.Y; row++ {
+					for col := posX; col < size.X; col++ {
+						if col > posX && lines[row][col] == '#' {
+							d := col - posX
+							bias := row - posY
+
+							if 0 <= posX-bias && 0 <= posX+d-bias && posX+d-bias < size.X && posY+d < size.Y && posY+d+bias < size.Y && lines[posY+d][posX-bias] == '#' && lines[posY+d+bias][posX+d-bias] == '#' {
+								result++
+							}
+						}
+					}
+				}
+
+			}
+
+		}
+	}
+
+	return result
+}
+
 func test1() int {
 	return part1(file)
 }
 
 func test2() int {
 	return part2(file)
+}
+
+func test2fast() int {
+	return part2fast(file)
 }
 
 var file = inputFile
@@ -143,6 +184,7 @@ var file = inputFile
 func main() {
 	fmt.Printf("Part 1: %d\n", part1(file))
 	fmt.Printf("Part 2: %d\n", part2(file))
+	fmt.Printf("Part 2 fast: %d\n", part2fast(file))
 }
 
 // Part 1: 303
