@@ -8,6 +8,12 @@ func BenchmarkPart1(b *testing.B) {
 	}
 }
 
+func BenchmarkPart1Fast(b *testing.B) {
+	for range b.N {
+		test1fast()
+	}
+}
+
 func BenchmarkPart2(b *testing.B) {
 	for range b.N {
 		test2()

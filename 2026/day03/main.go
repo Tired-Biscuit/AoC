@@ -81,6 +81,33 @@ func part1(data string) int {
 	return result
 }
 
+func part1fast(data string) int {
+	input := strings.TrimSuffix(data, "\n")
+	lines := strings.Split(input, "\n")
+
+	result := 0
+
+	size := Vect{len(lines[0]), len(lines)}
+
+	for posY, line := range lines {
+		for posX, tree := range line {
+
+			if tree == '#' {
+
+				for d := 1; posX+d < size.X && posY+d < size.Y; d++ {
+
+					if lines[posY][posX+d] == '#' && lines[posY+d][posX] == '#' && lines[posY+d][posX+d] == '#' {
+						result++
+					}
+				}
+			}
+
+		}
+	}
+
+	return result
+}
+
 func part2(data string) int {
 	input := strings.TrimSuffix(data, "\n")
 	lines := strings.Split(input, "\n")
@@ -150,8 +177,10 @@ func part2fast(data string) int {
 							d := col - posX
 							bias := row - posY
 
-							if 0 <= posX-bias && 0 <= posX+d-bias && posX+d-bias < size.X && posY+d < size.Y && posY+d+bias < size.Y && lines[posY+d][posX-bias] == '#' && lines[posY+d+bias][posX+d-bias] == '#' {
-								result++
+							if 0 <= posX-bias && 0 <= posX+d-bias && posX+d-bias < size.X && posY+d < size.Y && posY+d+bias < size.Y {
+								if lines[posY+d][posX-bias] == '#' && lines[posY+d+bias][posX+d-bias] == '#' {
+									result++
+								}
 							}
 						}
 					}
@@ -169,6 +198,10 @@ func test1() int {
 	return part1(file)
 }
 
+func test1fast() int {
+	return part1fast(file)
+}
+
 func test2() int {
 	return part2(file)
 }
@@ -183,6 +216,7 @@ var file = inputFile
 
 func main() {
 	fmt.Printf("Part 1: %d\n", part1(file))
+	fmt.Printf("Part 1 fast: %d\n", part1fast(file))
 	fmt.Printf("Part 2: %d\n", part2(file))
 	fmt.Printf("Part 2 fast: %d\n", part2fast(file))
 }
