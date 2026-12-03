@@ -1,9 +1,7 @@
 package main
 
 import (
-	"bytes"
 	_ "embed"
-	"encoding/gob"
 	"fmt"
 	"strings"
 )
@@ -44,96 +42,7 @@ func (p Pos) String() string {
 	return fmt.Sprintf("{%v %v}", p.X, p.Y)
 }
 
-type hash []byte
-
-var N = Vect{0, -1}
-var E = Vect{1, 0}
-var S = Vect{0, 1}
-var W = Vect{-1, 0}
-
-var CARDINALS = []Vect{N, E, S, W}
-
 func (pos Pos) move(vector Vect, links map[Pos]Pos, walls map[Pos]struct{}) {
-}
-
-func Hash(s []Pos) hash {
-	var b bytes.Buffer
-	gob.NewEncoder(&b).Encode(s)
-	return hash(b.String())
-}
-
-func Compare(a, b hash) bool {
-	a = append(a, b...)
-	c := 0
-	for _, x := range a {
-		c ^= int(x)
-	}
-	return c == 0
-}
-
-func look_left(possible_squares map[Pos]int, trees []Pos, from Pos, size Vect, found_hashes []hash) []hash {
-	new_found_hashes := found_hashes
-	fmt.Println("Look left from", from.String())
-	add := true
-
-	// for _, pos := range trees {
-	// 	fmt.Println("tree", pos.String())
-	// }
-
-	for col := from.X; 0 < col; col-- {
-		if col != from.X && possible_squares[Pos{col, from.Y}] == 1 {
-			add = (len(new_found_hashes) == 0)
-			new_trees := append(trees, Pos{col, from.Y})
-			for _, hash := range new_found_hashes {
-				if Compare(Hash(new_trees), hash) {
-					add = false
-					for _, pos := range trees {
-						fmt.Println("tree", pos.String())
-					}
-					fmt.Println("already here!")
-				}
-			}
-
-			if add {
-				new_found_hashes = append(new_found_hashes, Hash(new_trees))
-				fmt.Println("Found a square!")
-			}
-		}
-	}
-
-	return new_found_hashes
-}
-
-func look_down(possible_squares map[Pos]int, trees []Pos, from Pos, size Vect, found_hashes []hash) []hash {
-	new_found_hashes := found_hashes
-	fmt.Println("Look down from", from.String())
-	// for _, pos := range trees {
-	// 	fmt.Println("tree", pos.String())
-	// }
-
-	for row := from.Y; row < size.Y; row++ {
-		if row != from.Y && possible_squares[Pos{from.X, row}] == 1 {
-			new_trees := append(trees, Pos{from.X, row})
-			new_found_hashes = look_left(possible_squares, new_trees, Pos{from.X, row}, size, new_found_hashes)
-		}
-	}
-
-	return new_found_hashes
-}
-
-func look_right(possible_squares map[Pos]int, trees []Pos, start Pos, size Vect, found_hashes []hash) []hash {
-
-	new_found_hashes := found_hashes
-	fmt.Println("Look right from", start.String())
-
-	for col := start.X; col < size.X; col++ {
-		if col != start.X && possible_squares[Pos{col, start.Y}] == 1 {
-			new_trees := append(trees, Pos{col, start.Y})
-			new_found_hashes = look_down(possible_squares, new_trees, Pos{col, start.Y}, size, new_found_hashes)
-		}
-	}
-
-	return new_found_hashes
 }
 
 func part1(data string) int {
